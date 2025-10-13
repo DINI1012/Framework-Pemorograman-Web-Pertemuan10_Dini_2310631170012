@@ -16,9 +16,13 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                <!-- Product Link -->
+                    <x-nav-link :href="route('product-index')" :active="request()->routeIs('product-index')">
+                        {{ __('Product') }}
+                    </x-nav-link>
                 </div>
             </div>
-<!-- Data master Dropdown -->
+<!-- Data master Dropdown 
 <div class="hidden sm:flex sm:items-center sm:ms-6">
     <x-dropdown align="right" width="48">
         <x-slot name="trigger">
@@ -43,7 +47,7 @@
             </x-dropdown-link>
         </x-slot>
     </x-dropdown>
-</div>
+</div> -->
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
