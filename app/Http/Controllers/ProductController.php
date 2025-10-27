@@ -10,11 +10,39 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data = Product::all();
+            // Membuat query builder dari model Product
+            $query = Product::query();
+
+            // --- FITUR SEARCH ---
+            if ($request->has('search') && $request->search != '') {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('product_name', 'like', '%' . $search . '%')
+                        ->orWhere('information', 'like', '%' . $search . '%');
+                    });
+                }
+
+            // --- FITUR SORTING ---
+            $sortBy = $request->get('sort_by', 'id'); // default: id
+            $direction = $request->get('direction', 'asc'); // default: asc
+
+            // Validasi kolom yang bisa di-sort
+            $allowedSorts = ['unit', 'type', 'information', 'qty', 'producer'];
+            if (in_array($sortBy, $allowedSorts)) {
+                $query->orderBy($sortBy, $direction);
+            }
+            try {
+                Product::create($validasi_data);
+                return redirect()->route('product-index')->with('success', 'Product created successfully.');
+            } catch (\Exception $e) {
+
+            // Gunakan query yang sudah difilter
+            $data = $query->paginate(5);
         return view('master-data.product-master.index-product', compact('data'));
-    }
+            }
+        }
 
     /**
      * Show the form for creating a new resource.
@@ -50,7 +78,8 @@ class ProductController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        return view('master-data.product-master.detail-product', compact('product'));
     }
 
     /**
@@ -84,7 +113,13 @@ class ProductController extends Controller
             'qty' => $request->qty,
             'producer' => $request->producer,   
         ]);
+        try {
+            $product = Product::findOrFail($id);
+            $product->update($request->all());
+            return redirect()->route('product-index')->with('success', 'Product updated successfully.');
+        } catch (\Exception $e) {
         return redirect()->back()->with('success', 'Product updated successfully.');
+        }
     }
 
     /**
@@ -92,6 +127,27 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = Product::find($id);
+        if ($product) {
+            $product->delete();
+            return redirect()->back()->with('success', 'Product deleted successfully.');
+        }
+        return redirect()->back()->with('error', 'Product not found.');
+
+        // $delete = Product::where('type','kue')->delete();
+
+        // if($delete){
+        //     return redirect()->route('product-index')->with('success', 'Product deleted successfully.');
+        // } else {
+        //     return redirect()->route('product-index')->with('error', 'Product not found.');
+        // }
+
+
+        // $product = Product::find($id);
+        // if ($product) {
+        //     $product->delete();
+        //     return redirect()->route('product-index')->with('success', 'Product deleted successfully.');
+        // }
+        // return redirect()->route('product-index')->with('error', 'Product not found.');
     }
 }
