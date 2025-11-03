@@ -41,36 +41,36 @@
                                 </select>
                             </div>
 
-                            <!-- Type -->
+                            <!-- Desc -->
                             <div class="form-group">
-                                <label for="type" class="block text-sm font-medium text-gray-700">Type</label>
-                                <input type="text" id="type" name="type"
+                                <label for="desc" class="block text-sm font-medium text-gray-700">Desc</label>
+                                <input type="text" id="desc" name="desc"
                                     class="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm 
                                            focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                     required>
                             </div>
 
-                            <!-- Information -->
+                            <!-- Barang Masuk -->
                             <div class="form-group">
-                                <label for="information" class="block text-sm font-medium text-gray-700">Information</label>
-                                <textarea id="information" name="information" rows="3"
+                                <label for="barang_masuk" class="block text-sm font-medium text-gray-700">Barang Masuk</label>
+                                <textarea id="barang_masuk" name="barang_masuk" rows="3"
                                     class="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm 
                                            focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"></textarea>
                             </div>
 
-                            <!-- Quantity -->
+                            <!-- Stock -->
                             <div class="form-group">
-                                <label for="qty" class="block text-sm font-medium text-gray-700">Quantity</label>
-                                <input type="number" id="qty" name="qty"
+                                <label for="stock" class="block text-sm font-medium text-gray-700">Stock</label>
+                                <input type="number" id="stock" name="stock"
                                     class="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm 
                                            focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                     required>
                             </div>
 
-                            <!-- Producer -->
+                            <!-- Supplier -->
                             <div class="form-group">
-                                <label for="producer" class="block text-sm font-medium text-gray-700">Producer</label>
-                                <input type="text" id="producer" name="producer"
+                                <label for="supplier" class="block text-sm font-medium text-gray-700">Supplier</label>
+                                <input type="text" id="supplier" name="supplier"
                                     class="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm 
                                            focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                     required>

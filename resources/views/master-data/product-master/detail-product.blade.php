@@ -16,10 +16,10 @@
                 <h3 class="mb-4 text-2xl font-semibold">{{ $product->product_name }}</h3>
                 <p><strong>Code:</strong> {{ $product->id }}</p>
                 <p><strong>Unit:</strong> {{ $product->unit }}</p>
-                <p><strong>Type:</strong> {{ $product->type }}</p>
-                <p><strong>Information:</strong> {{ $product->information }}</p>
-                <p><strong>Quantity:</strong> {{ $product->qty }}</p>
-                <p><strong>Producer:</strong> {{ $product->producer }}</p>
+                <p><strong>Desc:</strong> {{ $product->desc }}</p>
+                <p><strong>Barang_Masuk:</strong> {{ $product->barang_masuk }}</p>
+                <p><strong>Stock:</strong> {{ $product->stock }}</p>
+                <p><strong>Supplier:</strong> {{ $product->supplier }}</p>
             </div>
 
         </div>

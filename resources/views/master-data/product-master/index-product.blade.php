@@ -57,12 +57,51 @@
 
     <div class="container p-4 mx-auto">
         <div class="overflow-x-auto">
-            <a href="{{ route('product-create') }}">
-                <button
-                    class="px-6 py-4 text-white bg-green-500 border border-green-500 rounded-lg shadow-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
-                    Add Product Data
-                </button>
-            </a>
+                <a href="{{ route('product-create') }}">
+                    <button
+                        class="px-6 py-4 text-white bg-green-500 border border-green-500 rounded-lg shadow-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        Add Product Data
+                    </button>
+                </a>
+        <!-- Export Data -->
+        <div class="relative inline-block text-left">
+            <button id="exportButton"
+                class="px-6 py-4 text-white bg-green-500 border border-green-500 rounded-lg shadow-lg hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 flex items-center">
+                Eksport sebagai
+                <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <!-- Dropdown menu -->
+            <div id="exportMenu"
+                class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+                <a href="{{ route('product-export-pdf') }}"
+                class="block px-4 py-2 text-gray-700 hover:bg-green-100 hover:text-green-700 transition">PDF</a>
+                <a href="{{ route('product-export-jpg') }}"
+                class="block px-4 py-2 text-gray-700 hover:bg-green-100 hover:text-green-700 transition">JPG</a>
+                <a href="{{ route('product-export-excel') }}"
+                    class="block px-4 py-2 text-gray-700 hover:bg-green-100 hover:text-green-700 transition">Excel</a>
+            </div>
+            </div>
+
+            <script>
+            const exportButton = document.getElementById('exportButton');
+            const exportMenu = document.getElementById('exportMenu');
+
+            exportButton.addEventListener('click', () => {
+                exportMenu.classList.toggle('hidden');
+            });
+
+            // Tutup dropdown saat klik di luar area menu
+            window.addEventListener('click', (e) => {
+                if (!exportButton.contains(e.target) && !exportMenu.contains(e.target)) {
+                exportMenu.classList.add('hidden');
+                }
+            });
+            </script>
+
 
             <table class="min-w-full mt-4 border border-collapse border-gray-200">
                 <thead>
@@ -80,16 +119,16 @@
                                 <a href="?sort_by=unit&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Unit</a>
                             </th>
                             <th class="px-4 py-2 border border-gray-300">
-                                <a href="?sort_by=type&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Type</a>
+                                <a href="?sort_by=type&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Desc</a>
                             </th>
                             <th class="px-4 py-2 border border-gray-300">
-                                <a href="?sort_by=information&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Information</a>
+                                <a href="?sort_by=information&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Barang Masuk</a>
                             </th>
                             <th class="px-4 py-2 border border-gray-300">
-                                <a href="?sort_by=qty&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Qty</a>
+                                <a href="?sort_by=qty&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Stock</a>
                             </th>
                             <th class="px-4 py-2 border border-gray-300">
-                                <a href="?sort_by=producer&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Producer</a>
+                                <a href="?sort_by=producer&direction={{ request('direction') == 'asc' ? 'desc' : 'asc' }}">Supplier</a>
                             </th>
                             <th class="px-4 py-2 border border-gray-300">Aksi</th>
                         </tr>   
@@ -101,10 +140,10 @@
                             <td class="px-4 py-2 border border-gray-200">{{ $item->id }}</td>
                             <td class="px-4 py-2 border border-gray-200">{{ $item->product_name }}</td>
                             <td class="px-4 py-2 border border-gray-200">{{ $item->unit }}</td>
-                            <td class="px-4 py-2 border border-gray-200">{{ $item->type }}</td>
-                            <td class="px-4 py-2 border border-gray-200">{{ $item->information }}</td>
-                            <td class="px-4 py-2 border border-gray-200">{{ $item->qty }}</td>
-                            <td class="px-4 py-2 border border-gray-200">{{ $item->producer }}</td>
+                            <td class="px-4 py-2 border border-gray-200">{{ $item->desc }}</td>
+                            <td class="px-4 py-2 border border-gray-200">{{ $item->barang_masuk }}</td>
+                            <td class="px-4 py-2 border border-gray-200">{{ $item->stock }}</td>
+                            <td class="px-4 py-2 border border-gray-200">{{ $item->supplier }}</td>
                             <td class="px-4 py-2 border border-gray-200">
                                 <a href="{{ route('product-detail', $item->id) }}"
                                     class="px-2 text-blue-600 hover:text-blue-800">Detail

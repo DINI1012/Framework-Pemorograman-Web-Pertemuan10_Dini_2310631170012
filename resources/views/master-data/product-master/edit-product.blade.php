@@ -62,61 +62,61 @@
                                 </select>
                             </div>
 
-                            {{-- Type --}}
+                            {{-- Desc --}}
                             <div class="mb-4">
-                                <label for="type" class="block font-medium text-gray-700">
-                                    Type:
+                                <label for="desc" class="block font-medium text-gray-700">
+                                    Desc:
                                 </label>
                                 <input 
                                     type="text" 
-                                    id="type" 
-                                    name="type" 
-                                    value="{{ old('type', $product->type) }}" 
+                                    id="desc" 
+                                    name="desc" 
+                                    value="{{ old('desc', $product->desc) }}" 
                                     required 
                                     class="w-full p-2 mt-2 border-gray-300 rounded-lg 
                                            focus:ring-indigo-500 focus:border-indigo-500"
                                 >
                             </div>
 
-                            {{-- Information --}}
+                            {{-- Barang Masuk --}}
                             <div class="mb-4">
-                                <label for="information" class="block font-medium text-gray-700">
+                                <label for="barang_masuk" class="block font-medium text-gray-700">
                                     Information:
                                 </label>
                                 <textarea 
-                                    id="information" 
-                                    name="information" 
+                                    id="barang_masuk" 
+                                    name="barang_masuk" 
                                     class="w-full p-2 mt-2 border-gray-300 rounded-lg 
                                            focus:ring-indigo-500 focus:border-indigo-500"
-                                >{{ old('information', $product->information) }}</textarea>
+                                >{{ old('barang_masuk', $product->barang_masuk) }}</textarea>
                             </div>
 
-                            {{-- Qty --}}
+                            {{-- Stock --}}
                             <div class="mb-4">
-                                <label for="qty" class="block font-medium text-gray-700">
+                                <label for="stock" class="block font-medium text-gray-700">
                                     Qty:
                                 </label>
                                 <input 
                                     type="number" 
-                                    id="qty" 
-                                    name="qty" 
-                                    value="{{ old('qty', $product->qty) }}" 
+                                    id="stock" 
+                                    name="stock" 
+                                    value="{{ old('stock', $product->stock) }}" 
                                     required 
                                     class="w-full p-2 mt-2 border-gray-300 rounded-lg 
                                            focus:ring-indigo-500 focus:border-indigo-500"
                                 >
                             </div>
 
-                            {{-- Producer --}}
+                            {{-- Supplier --}}
                             <div class="mb-6">
-                                <label for="producer" class="block font-medium text-gray-700">
+                                <label for="supplier" class="block font-medium text-gray-700">
                                     Producer:
                                 </label>
                                 <input 
                                     type="text" 
-                                    id="producer" 
-                                    name="producer" 
-                                    value="{{ old('producer', $product->producer) }}" 
+                                    id="supplier" 
+                                    name="supplier" 
+                                    value="{{ old('supplier', $product->supplier) }}" 
                                     required 
                                     class="w-full p-2 mt-2 border-gray-300 rounded-lg 
                                            focus:ring-indigo-500 focus:border-indigo-500"

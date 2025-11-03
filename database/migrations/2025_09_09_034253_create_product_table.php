@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id(); // Kolom ID auto-increment
             $table->string('product_name');
             $table->string('unit');
-            $table->string('type');
-            $table->text('information')->nullable(); // nullable() berarti boleh kosong
-            $table->integer('qty');
-            $table->string('producer');
+            $table->string('desc');
+            $table->text('barang_masuk')->nullable(); // nullable() berarti boleh kosong
+            $table->integer('stock') ->default(0); // default(0) berarti nilai awal adalah 0
+            $table->string('supplier');
             $table->timestamps(); // Membuat kolom created_at dan updated_at
         });
     }

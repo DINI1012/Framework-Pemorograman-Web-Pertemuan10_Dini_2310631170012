@@ -56,6 +56,12 @@ Route::get('/product/{id}/edit', [ProductController::class, 'edit'])->name('prod
 Route::put('/product/{id}', [ProductController::class, 'update'])->name('product-update');
 Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-deleted');
 
+Route::get('/product/export/excel', [ProductController::class, 'exportExcel'])->name('product-export-excel');
+Route::get('/product/export/pdf', [ProductController::class, 'exportPDF'])->name('product-export-pdf');
+Route::get('/product/export/jpg', [ProductController::class, 'exportJPG'])->name('product-export-jpg');
+
+
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -65,9 +71,9 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified', 'RoleCheck:admin'])->name('dashboard');
 
-Route::get('/admin/dashboard', function () {
-    return 'Welcome, Admin!';
-})->middleware(['auth', 'role:admin']); //
+// Route::get('/admin/dashboard', function () {
+//     return 'Welcome, Admin!';
+// })->middleware(['auth', 'role:admin']); //
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

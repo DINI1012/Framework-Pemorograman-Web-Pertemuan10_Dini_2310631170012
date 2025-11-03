@@ -13,10 +13,10 @@ class Product extends Model
     protected $fillable = [
         'product_name',
         'unit',
-        'type',
-        'information',
-        'qty',
-        'producer',
+        'desc',
+        'barang_masuk',
+        'stock',
+        'supplier',
     ];
 
 }

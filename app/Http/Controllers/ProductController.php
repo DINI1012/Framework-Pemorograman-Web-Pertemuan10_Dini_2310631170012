@@ -4,6 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Spatie\Browsershot\Browsershot;
+use Illuminate\Support\Facades\View;
+use Illuminate\Http\Response;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+
 
 class ProductController extends Controller
 {
@@ -61,10 +68,10 @@ class ProductController extends Controller
         $validasi_data = $request->validate([
             'product_name' => 'required|string|max:255',
             'unit' => 'required|string|max:50',
-            'type' => 'required|string|max:100',
-            'information' => 'nullable|string',
-            'qty' => 'required|integer|min:0',
-            'producer' => 'nullable|string|max:255',
+            'desc' => 'required|string|max:100',
+            'barang_masuk' => 'nullable|string',
+            'stock' => 'required|integer|min:0',
+            'supplier' => 'nullable|string|max:255',
         ]);
 
         // Proses simpan data ke dalam database
@@ -99,19 +106,19 @@ class ProductController extends Controller
         $request->validate([
             'product_name' => 'required|string|max:255',
             'unit' => 'required|string|max:255',
-            'type' => 'required|string|max:255',
-            'information' => 'nullable|string',
-            'qty' => 'required|integer|min:1',
-            'producer' => 'nullable|string|max:255',
+            'desc' => 'required|string|max:255',
+            'barang_masuk' => 'nullable|string',
+            'stock' => 'required|integer|min:1',
+            'supplier' => 'nullable|string|max:255',
         ]);
         $product = Product::findOrFail($id);
         $product->update([
             'product_name' => $request->product_name,
             'unit' => $request->unit,
-            'type' => $request->type,
-            'information' => $request->information,
-            'qty' => $request->qty,
-            'producer' => $request->producer,   
+            'desc' => $request->desc,
+            'barang_masuk' => $request->barang_masuk,
+            'stock' => $request->stock,
+            'supplier' => $request->supplier,   
         ]);
         try {
             $product = Product::findOrFail($id);
@@ -150,4 +157,60 @@ class ProductController extends Controller
         // }
         // return redirect()->route('product-index')->with('error', 'Product not found.');
     }
+    public function exportExcel()
+    {
+        return Excel::download(new \App\Exports\ProductExport, 'product.xlsx');
+    }
+    public function exportPDF(Request $request): Response
+    {
+        $search = $request->input('search');
+
+        $dataProduk = Product::query()
+            ->when($search, function (Builder $query, $search) {
+                return $query->where('product_name', 'like', '%' . $search . '%');
+            })
+            ->get();
+
+        $dataLaporan = [
+            'data' => $dataProduk,
+            'periode' => now()->format('d F Y'),
+            'judul' => 'Laporan Stok Produk'
+        ];
+
+        $pdf = \PDF::loadView('master-data.product-master.report-product', $dataLaporan)
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->download('Laporan-product.pdf');
+    }
+
+    public function exportJPG(Request $request): BinaryFileResponse
+    {
+        $search = $request->input(key: 'search');
+        $dataProduk = Product::query()
+            ->when(value: $search, callback: function(Builder $query, $search) { // <-- Bagian ini diperbaiki
+                return $query->where(column: 'product_name', operator: 'like', value: '%'.$search.'%');
+            })
+            ->get();
+
+        $dataLaporan = [
+            'data' => $dataProduk,
+            'periode' => now()->format(format: 'd F Y'),
+            'judul' => 'Laporan Stok Produk'
+        ];
+
+        // 3. Render view Blade menjadi string HTML
+        $html = View::make(view: 'master-data.product-master.report-product', data: $dataLaporan)->render();
+
+        // Path untuk menyimpan file sementara
+        $path = storage_path(path: 'app/public/laporan-produk.jpg');
+
+        Browsershot::html(html: $html)
+            ->windowSize(width: 1200, height: 1080)
+            ->fullPage()
+            ->save(targetPath: $path);
+
+        return response()->download(file: $path)->deleteFileAfterSend(shouldDelete: true);
+    }
+    
+
 }
